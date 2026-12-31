@@ -1,5 +1,7 @@
 # <img src="dist/assets/ball.svg" width="42" alt=""> CourtIQ
 
+**[Live Demo](https://ufotan.github.io/CourtIQ/)** · [League map](https://ufotan.github.io/CourtIQ/#league) · [Last-game shot replay](https://ufotan.github.io/CourtIQ/#replay/last) · [Forecast results](https://ufotan.github.io/CourtIQ/#backtest)
+
 An interactive NBA dashboard for comparing players, scouting matchups and exploring shot locations. Pick a season, place two players on a league-wide scatterplot and drill into the games behind their numbers. The browser runs the charts, 3D replay and pregame predictions locally.
 
 **Five regular seasons** · **946 players** · **30 teams** · **1,720 out-of-sample forecasts**
@@ -214,6 +216,12 @@ The first six percentiles form the radar. Changes to the comparison display do n
 | `test/` | Node tests of rankings, assets, exports, history, shot location, season integrity, predictions and feed failures |
 
 Preparing a season with N players and K factors takes O(K N log N) time. Cached player profiles occupy O(K N) space. A weight change recomputes weighted sums in O(K N) and sorts scores in O(N log N) without rebuilding the percentile distributions.
+
+## GitHub Pages
+
+[Publish CourtIQ](.github/workflows/pages.yml) runs the Node.js tests on pushes to `main` that change the app, data, scripts, tests, package manifest or workflow. After the tests pass, GitHub Pages serves the contents of `dist/`. To publish again manually, select **Publish CourtIQ** under **Actions** and run it on `main`.
+
+Deployment uses the committed statistics and model files. To update those snapshots, rebuild them locally and commit the new files in `dist/`.
 
 ## Rebuild and test
 
