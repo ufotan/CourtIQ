@@ -1,0 +1,19 @@
+{
+  "name": "courtiq",
+  "version": "5.0.0",
+  "private": true,
+  "description": "Interactive NBA shot replays, player comparisons and injury-adjusted team forecasts",
+  "scripts": {
+    "test": "node --test",
+    "data": "python3 scripts/build_data.py",
+    "challengers": "python3 scripts/challengers.py",
+    "backtest": "node scripts/backtest.js",
+    "model": "node scripts/train.js",
+    "reader": "esbuild scripts/feed-reader.mjs --bundle --minify --platform=browser --outfile=dist/js/read-feed.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "fzstd": "0.1.1",
+    "hyparquet": "1.35.3"
+  }
+}
